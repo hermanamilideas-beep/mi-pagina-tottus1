@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seguridad Digital</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#d4fc79,#96e6a1);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* IMÁGENES DE FONDO */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('fondo1.png'), url('fondo2.png'), url('fondo3.png');
+  background-repeat: no-repeat;
+  background-position: 10% 20%, 80% 40%, 50% 80%;
+  background-size: 150px, 200px, 180px;
+  opacity: 0.1;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.container {
+  width: 90%;
+  max-width: 900px;
+  margin-top: 20px;
+  position: relative;
+}
+
+/* PERSONAJES */
+.personaje {
+  position: fixed;
+  top: 40%;
+  width: 220px;
+  z-index: 999;
+  pointer-events: none;
+  transform: rotate(45deg);
+  animation: float 3s ease-in-out infinite;
+}
+
+.izquierda {
+  left: 10px;
+}
+
+.derecha {
+  right: 10px;
+}
+
+header {
+  background: #27ae60;
+  color: white;
+  padding: 20px;
+  text-align: center;
+  border-radius: 15px;
+  position: relative;
+  overflow: hidden;
+}
+
+header::before {
+  content: "TOTTUS";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 80px;
+  color: rgba(255,255,255,0.15);
+  font-weight: bold;
+  z-index: 0;
+  pointer-events: none;
+}
+
+header h1 {
+  position: relative;
+  z-index: 1;
+  font-size: 32px;
+}
+
+section {
+  background: white;
+  margin-top: 15px;
+  padding: 20px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+section:hover {
+  transform: scale(1.05);
+}
+
+.img-custom {
+  width: 110px;
+  margin: 10px auto;
+  display: block;
+  border-radius: 12px;
+  animation: float 2.5s ease-in-out infinite;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  width: 80%;
+  max-width: 400px;
+  text-align: center;
+  animation: zoomIn 0.3s ease;
+}
+
+.modal img {
+  width: 120px;
+  margin-top: 10px;
+  border-radius: 10px;
+}
+
+.close {
+  float: right;
+  cursor: pointer;
+  font-size: 20px;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+@keyframes zoomIn {
+  from { opacity: 0; transform: scale(0.7); }
+  to { opacity: 1; transform: scale(1); }
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- PERSONAJES -->
+<img src="personaje1.png" class="personaje izquierda">
+<img src="personaje2.png" class="personaje derecha">
+
+<div class="container">
+
+<header>
+  <img src="logo.png" class="img-custom">
+  <h1>Seguridad Digital</h1>
+</header>
+
+<section onclick="abrirModal('problema')">
+  <h2>Problemática</h2>
+  <img src="estafa.png" class="img-custom">
+  <p>Haz clic para ver más</p>
+</section>
+
+<section onclick="abrirModal('identificar')">
+  <h2>¿Cómo identificar una estafa?</h2>
+  <img src="lupa.png" class="img-custom">
+  <p>Haz clic para ver más</p>
+</section>
+
+<section onclick="abrirModal('delivery')">
+  <h2>Simulador Delivery</h2>
+  <img src="delivery.png" class="img-custom">
+  <p>Haz clic para ver más</p>
+</section>
+
+<section onclick="iniciarJuego()">
+  <h2>🎮 Simulación de Estafa</h2>
+  <img src="juego.png" class="img-custom">
+  <p>Haz clic para jugar</p>
+</section>
+
+</div>
+
+<audio id="clickSound" src="click.mp3"></audio>
+
+<div id="modal" class="modal" onclick="cerrarModal()">
+  <div class="modal-content" onclick="event.stopPropagation()">
+    <span class="close" onclick="cerrarModal()">&times;</span>
+    <p id="contenido"></p>
+    <img id="imagenModal" src="">
+  </div>
+</div>
+
+<script>
+function sonido() {
+  document.getElementById('clickSound').play();
+}
+
+function abrirModal(tipo) {
+  sonido();
+  let texto = '';
+  let imagen = '';
+
+  if(tipo === 'problema') {
+    texto = 'Las estafas digitales usan marcas conocidas para engañar con promociones falsas y robar datos.';
+    imagen = 'estafa2.png';
+  }
+
+  if(tipo === 'identificar') {
+    texto = 'Detecta enlaces sospechosos, ofertas irreales y mensajes urgentes pidiendo datos.';
+    imagen = 'lupa2.png';
+  }
+
+  if(tipo === 'delivery') {
+    texto = 'Simula pedidos online. Siempre verifica que sea una página oficial antes de comprar.';
+    imagen = 'delivery2.png';
+  }
+
+  document.getElementById('contenido').innerText = texto;
+  document.getElementById('imagenModal').src = imagen;
+  document.getElementById('modal').style.display = 'flex';
+}
+
+function cerrarModal() {
+  document.getElementById('modal').style.display = 'none';
+}
+
+function iniciarJuego() {
+  sonido();
+  let opcion = confirm("🔥 OFERTA: Ganaste un iPhone GRATIS\n\n¿Quieres reclamarlo?");
+
+  if(opcion) {
+    let datos = prompt("Ingresa tu contraseña para reclamar el premio:");
+
+    if(datos) {
+      alert("❌ ¡CAÍSTE EN UNA ESTAFA! Nunca debes dar tus datos personales.");
+    } else {
+      alert("⚠️ Sospechoso... siempre evita estas páginas.");
+    }
+  } else {
+    alert("✅ ¡Bien hecho! Evitaste una posible estafa.");
+  }
+}
+// CAMBIO DE FONDO AL HACER SCROLL
+window.addEventListener('scroll', function() {
+  let scroll = window.scrollY;
+
+  if(scroll < 100) {
+    document.body.style.background = 'linear-gradient(135deg,#d4fc79,#96e6a1)';
+  } else if(scroll < 300) {
+    document.body.style.background = 'linear-gradient(135deg,#84fab0,#8fd3f4)';
+  } else if(scroll < 600) {
+    document.body.style.background = 'linear-gradient(135deg,#fccb90,#d57eeb)';
+  } else {
+    document.body.style.background = 'linear-gradient(135deg,#ff9a9e,#fad0c4)';
+  }
+});
+</script>
+
+</body>
+</html>
